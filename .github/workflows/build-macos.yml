@@ -1,0 +1,54 @@
+name: Build macOS .dmg
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Target architecture"
+        required: true
+        default: "universal"
+        type: choice
+        options: [universal, arm64, x64]
+
+jobs:
+  build:
+    runs-on: macos-14   # Apple Silicon runner
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout patch repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.18.0"
+
+      - name: Set up Python (node-gyp)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Clone VS Code 1.95.3
+        run: git clone --depth 1 --branch 1.95.3 https://github.com/microsoft/vscode.git clean-ide
+
+      - name: Apply Clean IDE patch
+        working-directory: clean-ide
+        run: git apply ../0001-strip-ai-features.patch
+
+      - name: Copy build script
+        run: cp build-macos.sh clean-ide/
+
+      - name: Build
+        working-directory: clean-ide
+        run: bash build-macos.sh ${{ github.event.inputs.arch || 'universal' }}
+
+      - name: Upload .dmg
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clean-IDE-macOS-${{ github.event.inputs.arch || 'universal' }}
+          path: clean-ide/dist/*.dmg
+          if-no-files-found: error
+          retention-days: 30

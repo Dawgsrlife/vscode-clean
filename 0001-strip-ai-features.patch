@@ -1,0 +1,62 @@
+diff --git a/product.json b/product.json
+index 3ad6245..0ef4368 100644
+--- a/product.json
++++ b/product.json
+@@ -1,8 +1,8 @@
+ {
+-	"nameShort": "Code - OSS",
+-	"nameLong": "Code - OSS",
+-	"applicationName": "code-oss",
+-	"dataFolderName": ".vscode-oss",
++	"nameShort": "Clean IDE",
++	"nameLong": "Clean IDE",
++	"applicationName": "clean-ide",
++	"dataFolderName": ".clean-ide",
+ 	"win32MutexName": "vscodeoss",
+ 	"licenseName": "MIT",
+ 	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+index c50af76..8f77a61 100644
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -187,12 +187,8 @@ import './contrib/notebook/browser/notebook.contribution.js';
+ // Speech
+ import './contrib/speech/browser/speech.contribution.js';
+ 
+-// Chat
+-import './contrib/chat/browser/chat.contribution.js';
+-import './contrib/inlineChat/browser/inlineChat.contribution.js';
+-
+-// Interactive
+-import './contrib/interactive/browser/interactive.contribution.js';
++// Chat / Interactive AI — removed in clean fork
++// (chat, inlineChat, interactive contributions stripped)
+ 
+ // repl
+ import './contrib/replNotebook/browser/repl.contribution.js';
+@@ -395,7 +391,6 @@ import './contrib/share/browser/share.contribution.js';
+ // Synchronized Scrolling
+ import './contrib/scrollLocking/browser/scrollLocking.contribution.js';
+ 
+-// Inline Completions
+-import './contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
++// Inline Completions (AI ghost-text) — removed in clean fork
+ 
+ //#endregion
+diff --git a/src/vs/workbench/workbench.desktop.main.ts b/src/vs/workbench/workbench.desktop.main.ts
+index 48a39d5..e785c4f 100644
+--- a/src/vs/workbench/workbench.desktop.main.ts
++++ b/src/vs/workbench/workbench.desktop.main.ts
+@@ -168,11 +168,7 @@ import './contrib/multiDiffEditor/browser/multiDiffEditor.contribution.js';
+ // Remote Tunnel
+ import './contrib/remoteTunnel/electron-sandbox/remoteTunnel.contribution.js';
+ 
+-// Chat
+-import './contrib/chat/electron-sandbox/chat.contribution.js';
+-import './contrib/inlineChat/electron-sandbox/inlineChat.contribution.js';
+-import './contrib/chat/common/chatInstallEntitlement.contribution.js';
+-import './contrib/chat/browser/chatMovedView.contribution.js';
++// Chat — removed in clean fork
+ 
+ // Encryption
+ import './contrib/encryption/electron-sandbox/encryption.contribution.js';
